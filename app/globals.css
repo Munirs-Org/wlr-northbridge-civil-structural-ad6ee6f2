@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "../styles/wlr-tokens.css";
+
+/* DESIGN-TRANS-1 semantic tokens from DESIGN.md */
+:root {
+  --background: #f4f2ee;
+  --foreground: #1f2a33;
+  --primary: #b4761e;
+  --primary-foreground: #111315;
+  --surface: #f4f2ee;
+  --surface-alt: #ffffff;
+  --card: #f4f2ee;
+  --card-foreground: #1f2a33;
+  --muted: #eceae3;
+  --muted-foreground: #5a6b75;
+  --border: #d8d2c6;
+  --accent: #b4761e;
+  --accent-foreground: #111315;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+@theme inline {
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-plus_jakarta_sans);
+}
+
+body {
+  font-family: var(--font-plus_jakarta_sans), sans-serif;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-fraunces), sans-serif;
+}
+
+@keyframes wlr-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.animate-wlr-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: wlr-marquee 26s linear infinite;
+}
+.animate-wlr-marquee:hover {
+  animation-play-state: paused;
+}
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 5.5rem; }
